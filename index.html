@@ -60,7 +60,7 @@
 
     body {
       margin: 0;
-      padding: clamp(2.5rem, 7vh, 5rem) 1rem 5rem;
+      padding: clamp(3rem, 11vh, 7rem) 1.25rem 5rem;
       background: var(--bg);
       color: var(--text);
       font: 400 1rem/1.55 "Poppins", system-ui, sans-serif;
@@ -73,34 +73,30 @@
     [hidden] { display: none !important; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
-    /* ---------- Foto, darunter der Name ---------- */
+    /* ---------- Überschrift links, Profile rechts ---------- */
 
-    header { text-align: center; }
-
-    .avatar {
-      display: block;
-      width: clamp(8.5rem, 24vw, 12rem);
-      height: auto;
-      aspect-ratio: 1;
-      margin: 0 auto;
-      border: 4px solid var(--accent);
-      border-radius: 50%;
-      object-fit: cover;
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.75rem 2.5rem;
     }
 
     h1 {
-      margin: clamp(0.75rem, 2vw, 1.25rem) 0 0;
-      font-size: clamp(4rem, 19vw, 8.5rem);
+      margin: 0 0 0 -0.03em;
+      font-size: clamp(3.25rem, 8vw, 4.75rem);
       font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.055em;
+      line-height: 1;
+      letter-spacing: -0.045em;
     }
 
     .role {
-      margin: clamp(0.5rem, 1.5vw, 1rem) 0 0;
-      color: var(--muted);
-      font-size: clamp(1.125rem, 2.6vw, 1.5rem);
+      margin: 0.875rem 0 0;
+      color: var(--accent);
+      font-size: clamp(1.125rem, 2.4vw, 1.375rem);
       font-weight: 500;
+      line-height: 1.3;
     }
 
     /* ---------- Felder: gemeinsames Raster für alle Links ---------- */
@@ -140,7 +136,7 @@
 
     .grid a:hover small { color: var(--bg); }
 
-    .socials { --cols: 4; max-width: 46rem; margin: clamp(1.75rem, 4vw, 2.5rem) auto 0; }
+    .socials { --cols: 4; flex: 0 1 36rem; }
 
     .socials a {
       display: flex;
@@ -204,7 +200,7 @@
 
     @media (max-width: 52rem) {
       .grid { --cols: 2; }
-      .socials { --cols: 4; }
+      .socials { --cols: 4; flex-basis: 100%; }
       .thanks { --cols: 1; }
     }
 
@@ -231,9 +227,10 @@
 <body>
 
   <header>
-    <img class="avatar" src="https://jmo740.com/jmo.jpeg" alt="Marco – jmo740" width="358" height="358" />
-    <h1>jmo740</h1>
-    <p class="role">Security Researcher</p>
+    <div>
+      <h1>jmo740</h1>
+      <p class="role">Security Researcher</p>
+    </div>
 
     <!-- Icons: Font Awesome Free (CC BY 4.0) und Simple Icons (CC0) -->
     <nav class="grid socials" aria-label="Profiles">
