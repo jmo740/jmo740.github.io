@@ -1,3 +1,4 @@
+<!-- Opus 5.6 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -157,7 +158,6 @@
     set("url", location.href);
     set("domain", document.domain);
     set("time", now.toISOString());
-    set("date", now.toISOString().slice(0, 10));
     set("cookies", document.cookie, "none readable from this origin");
 
     alert("Domain Takeover PoC – @jmo740\n\nHost: " + location.hostname);
